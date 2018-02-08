@@ -1,0 +1,1 @@
+* Running in the CPU environment on macOS with the Theano backend does not support OpenMP due to use of clang compiler. See e.g. [here](https://groups.google.com/d/msg/theano-users/-oIdjtN-HmY/7jBixrHC6aAJ).
