@@ -2,7 +2,8 @@ Welcome to the adversarial wiki!
 
 ## Table of contents
 
-- [To-do](To-do)
-- [Quick start](Quick-start)
-- [Environment](Environment)
-- [Supported platforms](Supported-platforms)
+1. [To-do](To-do)
+2. [Quick start](Quick-start)
+3. [Environment](Environment)
+4. [Supported platforms](Supported-platforms)
+5. [Optimisation](Optimisation)
