@@ -9,3 +9,5 @@ Welcome to the adversarial wiki!
 5. [Optimisation](Optimisation)
 6. [TensorBoard](TensorBoard)
 7. [Benchmarks](Benchmarks)
+8. [Known issues](Known-issues)
+9. [References](References)
