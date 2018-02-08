@@ -1,4 +1,3 @@
-# Quick start
 To get running on any supported platform, do the following in a clean shell:
 
 ## Set up package
