@@ -2,6 +2,7 @@ Below is a list of items which should ideally be addressed as part of the develo
 
 **PUBNOTE**
 - [X] Request varied-mass signal samples in JETM6 ([@gmarceca])
+    - Prodtask link: [https://prodtask-dev.cern.ch/prodtask/inputlist_with_request/15428/](https://prodtask-dev.cern.ch/prodtask/inputlist_with_request/15428/)
 - [ ] Add N2-tool to ntuple-dumper
 - [ ] Run ntuple-dumper on varied-mass signal samples ([@gmarceca])
 - [ ] Implement parametrised training ([@gmarceca])
