@@ -7,3 +7,4 @@ Welcome to the adversarial wiki!
 3. [Environment](Environment)
 4. [Supported platforms](Supported-platforms)
 5. [Optimisation](Optimisation)
+5. [TensorBoard](TensorBoard)
