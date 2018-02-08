@@ -1,4 +1,3 @@
-# To-do
 Below is a list of items which should ideally be addressed as part of the development and study of de-correlated tagger(s). Developers should feel free to assign themselves to any task they see fit.
 
 **PUBNOTE**
