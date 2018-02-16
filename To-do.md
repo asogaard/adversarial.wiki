@@ -15,7 +15,7 @@ Below is a list of items which should ideally be addressed as part of the develo
     - [ ] Adaboost/uBoost optimisation
     - [ ] Final classifier optimisation (already ~done)
     - [ ] Implement simpler decorrelation methods (mass-reweighting, linear decorrelation loss)
-    - [ ] Finalise metrics, e.g. ROC-type plot of AUC vs. JSD @ fixed eff<sub>sig.</sub> scanning lambda
+    - [ ] Finalise metrics, e.g. ROC-type plot of AUC vs. JSD @ fixed eff<sub>sig.</sub>, scanning lambda
 - **Low priority**
     - [ ] Study adversarial training with flatness re-weighting
     - [ ] Determine scheme for feature selection
