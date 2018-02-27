@@ -23,7 +23,7 @@ If run elsewhere than lxplus, this will download a 1.4GB HDF5 data file.
 
 ```bash
 $ python -m run.adversarial.train --help
-$ python -m run.adversarial.train --train --tensorflow
+$ python -m run.adversarial.train --train
 ```
 
 This shows the supported arguments to the [run/adversarial/train.py](https://github.com/asogaard/adversarial/blob/master/run/adversarial/train.py) script, and starts training using the TensorFlow backend. Several scripts — for training, testing, and optimisation — are available in the run/ directory and can be run either as modules or as scripts. Tab-completion will be enabled for all of them.
