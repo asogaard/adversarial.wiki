@@ -1,4 +1,4 @@
-The code has been checked and found to work on the following operating systems: macOS 10.13 High Sierra (local) and Scientific Linux 6/7 (lxplus/Eddie3), CentOS 7 (lxplus7), and in the Amazon Elastic Compute Cloud.
+The code has been checked and found to work on the following operating systems: macOS 10.13 High Sierra (local) and Scientific Linux 6/7 (lxplus/Eddie3), CentOS 7 (lxplus7), and Amazon Elastic Compute Cloud.
 
 **Notice:** Although supported, it is not recommended to perform any substantial training on lxplus or on your personal computer, since they are (likely) not suited for the heavy computations required.
 
