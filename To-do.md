@@ -2,23 +2,16 @@ Below is a list of items which should ideally be addressed as part of the develo
 
 ## PUBNOTE
 - **High priority**
-    - [X] Infrastructure
-        - [X] Decide on road-map/structure
-        - [X] Create note skeleton
-    - [ ] Ntuple production ([@asogaard])
-        - [ ] Add N2-tool to ntuple-dumper
-        - [ ] Get rel. 21 MC ntuples with N2 included
-    - [ ] Adversarial training
-        - [ ] Determine optimisation metric for adversary
-        - [ ] Determine convergence condition for adversarial training
-        - [ ] Get feedback from ATLAS Machine Learning Forum
+    - [ ] Ntuple production
+        - [X] Rel. 21 MC ntuples submitted
+        - [ ] Rel. 21 MC ntuples ready
+    - [X] Adversarial training
+        - [X] Determine convergence condition for adversarial training
     - [ ] Adaboost/uBoost optimisation ([@gmarceca])
-    - [ ] Final classifier optimisation (already ~done)
-    - [X] Implement simpler decorrelation methods (mass-reweighting, linear decorrelation loss)
-    - [X] Finalise metrics, e.g. ROC-type plot of AUC vs. JSD @ fixed eff<sub>sig.</sub>, scanning lambda
+    - [ ] Final classifier optimisation (awaiting Rel. 21 ntuples)
 - **Low priority**
-    - [ ] Study adversarial training with flatness re-weighting
-    - [ ] Determine scheme for feature selection
+    - [X] Study adversarial training with flatness re-weighting
+    - [X] Determine scheme for feature selection
     - [ ] Parametrised training
         - [X] Request varied-mass signal samples in JETM6 ([@gmarceca])
             - Prodtask link: [https://prodtask-dev.cern.ch/prodtask/inputlist_with_request/15428/](https://prodtask-dev.cern.ch/prodtask/inputlist_with_request/15428/)
