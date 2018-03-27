@@ -1,7 +1,7 @@
 ### Table of contents
 1. [To-do](To-do)
 2. [Quick start](Quick-start)
-3. [CSS basics](CSS basics)
+3. [CSS basics](CSS)
 4. [Environment](Environment)
 5. [Supported platforms](Supported-platforms)
 6. [Optimisation](Optimisation)
