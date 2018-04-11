@@ -1,6 +1,6 @@
 For convenience, the project natively supports TensorBoard for monitoring the training progress. To use TensorBoard, run using the `--tensorboard` flag, i.e.
 ```bash
-$ python -m run.adversarial.train --train --tensorflow --tensorboard
+$ python -m run.adversarial.train --train --tensorboard
 ```
 
 The output TensorBoard is published to `http://localhost:6006` on the running server. If the code is run through ssh, it is still possible to access the results locally, by doing
