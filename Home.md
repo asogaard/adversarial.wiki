@@ -5,7 +5,7 @@ Welcome to the adversarial wiki! For navigation, see the table of contents on th
 
 - [x] **April 9**  Glance entry with draft note
 - [x] **April 16** Get the readers
-- [ ] **April 23** JSS review
+- [x] **April 23** JSS review
 - [ ] **April 30** JetEtMiss circulation
 - [ ] **May 7**    Pre-ATLAS circulation draft addressing 1st reader and JetEtMiss circulation comments
 - [ ] **May 14**   ATLAS circulation
