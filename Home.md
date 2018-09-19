@@ -18,6 +18,15 @@ The aim of this package is to provide a range of tools to mitigate such (non-lin
 
 
 
+## How do I get started?
+
+We'll assume that you are working on lxplus, and that you have a set of signal and background ROOT files containing features that you want to use for classification.
+
+1. Log on to lxplus:
+```
+```
+
+
 ## What's in the box?
 
 The `adversarial` package contains the following directories, in approximate order of when you'll need them:
