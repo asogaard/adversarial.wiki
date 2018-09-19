@@ -3,6 +3,7 @@
 Welcome to the adversarial wiki! For specific topics, see the table of contents on the right. Below, you will find details about what the point of the package is, what it contains, and how to use it.
 
 
+
 ## What's the point?
 
 Substructure observables can be used to classify jets based on their radiation patterns, which is used e.g. for distinguishing hadronically decaying W bosons from non-resonant multijets. Additionally, machine learning (ML) methods can be used to combine several such observables into a more powerful classifier. 
@@ -17,5 +18,17 @@ The aim of this package is to provide a range of tools to mitigate such (non-lin
 
 
 
-
 ## What's in the box?
+
+The `adversarial` package contains the following directories, in approximate order of when you'll need them:
+
+* [envs](https://github.com/asogaard/adversarial/tree/master/envs) YAML files specifying the software environments, as set up using `conda`, which in the package is intended to run. These ensure that all of the necessary software libraries (`ROOT`, `numpy`, `tensorflow`, etc.) are installed.
+* [prepro](https://github.com/asogaard/adversarial/tree/master/prepro): Scripts for preprocessing `ROOT` files and converting them to the supported HDF5 file format.
+* [run](https://github.com/asogaard/adversarial/tree/master/run): Contains one sub-directory for each mass-decorrelation method, each of these then contains scripts for training and testing the methods.
+* [models](https://github.com/asogaard/adversarial/tree/master/models): Where all trained models are stored.
+* [tests](https://github.com/asogaard/adversarial/tree/master/tests): Holds all perfomance and validation tests to study the different mass-decorrelation methods.
+* [configs](https://github.com/asogaard/adversarial/tree/master/configs): Configuration files for the neural network classifier, specifying the architecture, training procedure, etc.
+* [optimisation](https://github.com/asogaard/adversarial/tree/master/optimisation): Scripts for performing Bayesian optimisation of neural network hyper-parameters.
+* [adversarial](https://github.com/asogaard/adversarial/tree/master/adversarial): Common definitions.
+* [scripts](https://github.com/asogaard/adversarial/tree/master/scripts): Common bash scripts.
+* [fixes](https://github.com/asogaard/adversarial/tree/master/fixes): Miscellaneous minor patch files.
