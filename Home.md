@@ -22,10 +22,34 @@ The aim of this package is to provide a range of tools to mitigate such (non-lin
 
 We'll assume that you are working on lxplus, and that you have a set of signal and background ROOT files containing features that you want to use for classification.
 
-1. Log on to lxplus:
-```
+1. **Log on to lxplus.**
+```bash
+$ ssh <username>@lxplus.cern.ch
 ```
 
+2. **Clone the packae.**
+```bash
+$ git clone git@github.com:asogaard/adversarial.git
+$ cd adversarial
+```
+
+3. **Install miniconda and create the appropriate software environments.** Here you have two options: 
+Either install it yourself using the utility script, following the prompts:
+```bash
+$ source install.sh
+```
+``Make sure your install location is somewhere with sufficient space (> ca. 9 GB), so either your AFS workarea or EOS. Alternatively, use the common installation by doing:
+```bash
+$ export PATH="/afs/cern.ch/work/a/asogaard/public/miniconda2/bin:$PATH"
+```
+every time you start a clean shell.
+
+4. **Activate the conda environment.** This can be done using the utility script:
+```bash
+$ source activate.sh
+```
+
+5. **Convert your ROOT files to a single HDF5 file.** The package assumes the input is in the form of a single, flat HDF5 file (for speed and portability). To perform this conversion, you...
 
 ## What's in the box?
 
