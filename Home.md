@@ -38,7 +38,7 @@ Either install it yourself using the utility script, following the prompts:
 ```bash
 $ source install.sh
 ```
-``Make sure your install location is somewhere with sufficient space (> ca. 9 GB), so either your AFS workarea or EOS. Alternatively, use the common installation by doing:
+Make sure your install location is somewhere with sufficient space (> ca. 9 GB), so either your AFS workarea or EOS. Alternatively, use the common, maintained installation by doing:
 ```bash
 $ export PATH="/afs/cern.ch/work/a/asogaard/public/miniconda2/bin:$PATH"
 ```
@@ -60,6 +60,7 @@ $ python -m prepro.converterROOT --sig $MYBASEPATH/zprime/*zprime*.root \
                                  --bkg $MYBASEPATH/jetjet/*.root \
                                  --output mytest-susy-fourjet.h5
 ```
+If the script complains about unknown variables or dividing by zero in `np.log`, or if you want to impose some selection before doing the conversion, you can edit [converterROOT.py:L143-L151](https://github.com/asogaard/adversarial/blob/master/prepro/converterROOT.py#L143-L151).
 
 ## What's in the box?
 
