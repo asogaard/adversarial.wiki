@@ -14,7 +14,15 @@ However, these observables may be correlated with other properties of the jets, 
 
 Here, it is seen that the distribution of the invariant mass of multijets before any selection (green, hashed) is sculpted after performing a selection on the D<sub>2</sub> substructure observable (pink, line). Since signal process has a resonant mass, the invariant mass of the jet is a powerful discriminator against the non-resonant background. ML taggers approximately _learn_ the jet mass as a feature, and use this for discrimination, resulting in increased sculpting, leading the background distribution after performing a selection on an ML-tagger (red and blue, line) to resemble the signal distribution (yellow, hashed).
 
-The aim of this package is to provide a range of tools to mitigate such (non-linear) correlation with the jet mass, for both single-variable and ML-based taggers.
+The aim of this package is to provide a range of tools to mitigate such (non-linear) correlation with the jet mass, for both single-variable and ML-based taggers. The package provides **five different techniques** for constructing mass-decorrelated jet taggers:
+
+1. **Designed decorrelated taggers (DDT):** Performs a linear transform of tau<sub>21</sub> vs. rho<sup>DDT</sup> = log[m<sup>2</sup> / (p<sub>T</sub> x 1 GeV)] for the dominant background to construct tau<sub>21</sub><sup>DDT</sup> which is independent of the jet mass and p<sub>T</sub> in a large region of phase-space. Only works for tau<sub>21</sub>.
+2. **_k_-nearest neighbour regression (_k_-NN)**: Performs a non-parametric regression of the value of _any_ substructure variable _X_ which corresponds to a fixed background efficiency, as a function of (log p<sub>T</sub>, rho = log[m<sup>2</sup>/p<sub></sub>T<sup>2</sup>]) for the dominant background to construct _X_<sup>_k_-NN</sup> which is independent of the jet mass and pT throughout phase-space for a cut at the fixed target background selection efficiency.
+3. **Convolved substructure:** In bins of the jet mass, this method convolved the _distribution_ of any jet substructure observable to morph it to become coherently closer to the distribution at some reference mass. This is intended to remove the dependence on mass of both the average of the distribution but also of higher-order moments. No independence of p<sub>T</sub>, and works best if the intrinsic shape if the substructure observable distributions at different masses are not too different.
+4. **Boosting for uniform selection efficiency (uBoost):** Method for using adaptive boosting of decision trees (BDT) to penalise not just classification error but also non-uniformity in background selection efficiency wrt. some target variable, here the jet mass. p<sub>T</sub> dependence can be mitigated by re-weighting training data to uniformity in this variable; is able to reduce correlation with the jet mass, but features still remain.
+5. **Adversarially trained neural networks (ANN):** A standard neural network (NN) classifier is pitted against an adversary network, tasked with inferring the jet mass from the classifier output and (optionally) additional, auxiliary variables (e.g. log p<sub>T</sub>); using gradient reversal, the classifier network is penalised if this is possible, and is therefore trained to make the tagger variable independent of the jet mass. This method is almost Pareto-efficient in terms of background rejection vs. mass-decorrelation (1/Jensen-Shannon divergence of pass- and fail jet mass distributions), but some p<sub>T</sub>-dependence remained despite re-weighting.
+
+A study of the performance of each of these methods was conducted in [ATL-PHYS-PUB-2018-014](https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2018-014/).
 
 
 
@@ -69,11 +77,13 @@ Either install it yourself using the utility script, following the prompts:
 
 6. **Place your data somewhere convenient.** By default, all of the scripts in the package expects the input HDF5 file to be located in `input/data.h5`. If you used the [get_data.sh](https://github.com/asogaard/adversarial/blob/master/scripts/get_data.sh) script, it should have put the file in the correct place. Otherwise, you may want to move your own HDF5 file there. If you want to use a separate input directory, e.g. putting your HDF5 file at `my-test-input/data.h5` (the `data.h5` bit is hard-coded -- sorry) you can either use the `--input my-test-input/` flag which should be supported by all scripts, or you can change the default in [adversarial/utils/setup.py:L47](https://github.com/asogaard/adversarial/blob/master/adversarial/utils/setup.py#L47)
 
+7. **Train a first method.**
+
 ## What's in the box?
 
-The `adversarial` package contains the following directories, in approximate order of when you'll need them:
+The `adversarial` package contains the following directories, in approximate order of when you'll encounter them:
 
-* [envs](https://github.com/asogaard/adversarial/tree/master/envs) YAML files specifying the software environments, as set up using conda, which in the package is intended to run. These ensure that all of the necessary software libraries (ROOT, numpy, tensorflow, etc.) are installed.
+* [envs](https://github.com/asogaard/adversarial/tree/master/envs): YAML files specifying the software environments, as set up using conda, which in the package is intended to run. These ensure that all of the necessary software libraries (ROOT, numpy, tensorflow, etc.) are installed.
 * [prepro](https://github.com/asogaard/adversarial/tree/master/prepro): Scripts for preprocessing ROOT files and converting them to the supported HDF5 file format.
 * [run](https://github.com/asogaard/adversarial/tree/master/run): Contains one sub-directory for each mass-decorrelation method, each of these then contains scripts for training and testing the methods.
 * [models](https://github.com/asogaard/adversarial/tree/master/models): Where all trained models are stored.
