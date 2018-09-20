@@ -22,7 +22,7 @@ The aim of this package is to provide a range of tools to mitigate such (non-lin
 4. **Boosting for uniform selection efficiency (uBoost):** Method for using adaptive boosting of decision trees (BDT) to penalise not just classification error but also non-uniformity in background selection efficiency wrt. some target variable, here the jet mass. p<sub>T</sub> dependence can be mitigated by re-weighting training data to uniformity in this variable; is able to reduce correlation with the jet mass, but features still remain.
 5. **Adversarially trained neural networks (ANN):** A standard neural network (NN) classifier is pitted against an adversary network, tasked with inferring the jet mass from the classifier output and (optionally) additional, auxiliary variables (e.g. log p<sub>T</sub>); using gradient reversal, the classifier network is penalised if this is possible, and is therefore trained to make the tagger variable independent of the jet mass. This method is almost Pareto-efficient in terms of background rejection vs. mass-decorrelation (1/Jensen-Shannon divergence of pass- and fail jet mass distributions), but some p<sub>T</sub>-dependence remained despite re-weighting.
 
-A study of the performance of each of these methods was conducted in [ATL-PHYS-PUB-2018-014](https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2018-014/).
+A study of the performance of each of these methods was conducted in [ATL-PHYS-PUB-2018-014](https://atlas.web.cern.ch/Atlas/GROUPS/PHYSICS/PUBNOTES/ATL-PHYS-PUB-2018-014/). Each methods have pros and cons, as detailed in the PUB, so there is no one-size-fits-all solution to all analysis needs.
 
 
 
@@ -68,7 +68,7 @@ Either install it yourself using the utility script, following the prompts:
                                      --bkg $MYBASEPATH/jetjet/*.root \
                                      --output mytest-susy-fourjet.h5
     ```
-    If the script complains about unknown variables or dividing by zero in `np.log`, or if you want to impose some selection before doing the conversion, you can edit [prepro/converterROOT.py:L143-L151](https://github.com/asogaard/adversarial/blob/master/prepro/converterROOT.py#L143-L151).
+    If the script complains about unknown variables or dividing by zero in `np.log`, or if you want to impose some selection before doing the conversion, you can edit [prepro/converterROOT.py:L145-L153](https://github.com/asogaard/adversarial/blob/master/prepro/converterROOT.py#L145-L153).
 
     Alternatively, if you don't have any data yourself and just want to run the package, you can use the [scripts/get_data.sh](https://github.com/asogaard/adversarial/blob/master/scripts/get_data.sh) script to download a pre-prepared HDF5 file:
     ```bash
