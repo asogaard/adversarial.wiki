@@ -77,7 +77,26 @@ Either install it yourself using the utility script, following the prompts:
 
 6. **Place your data somewhere convenient.** By default, all of the scripts in the package expects the input HDF5 file to be located in `input/data.h5`. If you used the [get_data.sh](https://github.com/asogaard/adversarial/blob/master/scripts/get_data.sh) script, it should have put the file in the correct place. Otherwise, you may want to move your own HDF5 file there. If you want to use a separate input directory, e.g. putting your HDF5 file at `my-test-input/data.h5` (the `data.h5` bit is hard-coded -- sorry) you can either use the `--input my-test-input/` flag which should be supported by all scripts, or you can change the default in [adversarial/utils/setup.py:L47](https://github.com/asogaard/adversarial/blob/master/adversarial/utils/setup.py#L47)
 
-7. **Train a first method.**
+7. **Train a first method.** Now you should be able to start using each of the five methods mentioned above. These are all implemented in the package's [run/](https://github.com/asogaard/adversarial/blob/master/run) directory. The simplest one is the DDT method. The [run/ddt/](https://github.com/asogaard/adversarial/blob/master/run/ddt) directory contains a script for performing the linear fit ([run/ddt/train.py](https://github.com/asogaard/adversarial/blob/master/run/ddt/train.py)) and a script for plotting the result ([run/ddt/test.py](https://github.com/asogaard/adversarial/blob/master/run/ddt/test.py)). To perform the fit yourself, you run:
+    ```bash
+    $ python -m run.ddt.train [--input my-test-input/]
+    ```
+    If you get errors talking about unknown variable names, you can edit the default tau<sub>21</sub>, rho<sup>DDT</sup>, and weight variable names in [run/ddt/common.py:L22-L24](https://github.com/asogaard/adversarial/blob/master/run/ddt/common.py#L22-L24).
+
+    Once the DDT training script concludes, the trained model is saved in the [models/ddt/](https://github.com/asogaard/adversarial/blob/master/models/ddt) directory. It is pickled and gzipped for portability and size. This trained model can then be used for studies to test it's performance.
+
+8. **Perform first test.** To test the DDT trained in the above item, you can run the following script:
+    ```bash
+    $ python -m run.ddt.test [--input my-test-input/]
+    ```
+    This loads in the trained model from the [models/ddt/](https://github.com/asogaard/adversarial/blob/master/models/ddt) directory and plots the profile of tau<sub>21</sub> vs. rho<sup>DDT</sup> before (red, open markers) and after (blue, filled markers) the transform, as well as the linear fit itself. Hopefully you'll see the transform make the profile flatter (in the fit range).
+
+9. **Continue exploring.** Now you can tinker away with the DDT transform in [run/ddt/train.py](https://github.com/asogaard/adversarial/blob/master/run/ddt/train.py), perform additional studies in [run/ddt/test.py](https://github.com/asogaard/adversarial/blob/master/run/ddt/test.py), or start looking into the four other methods in the [run/](https://github.com/asogaard/adversarial/blob/master/run) directory -- they all have the same structure. Once you have trained a few different methods, you can start performing comparison tests. The [tests/studies](https://github.com/asogaard/adversarial/blob/master/tests/studies) directory already contains a lot of such studies in separate python scripts. These are run collectively using the [tests/comparison.py](https://github.com/asogaard/adversarial/blob/master/tests/comparison.py) script as:
+    ```bash
+    $ python -m tests.comparison [--input my-test-input/]
+    ```
+    Here, you can modify studies or add new one particular to your own analysis needs.
+
 
 ## What's in the box?
 
