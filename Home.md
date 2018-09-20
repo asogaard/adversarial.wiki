@@ -27,7 +27,7 @@ We'll assume that you are working on lxplus, and that you have a set of signal a
 $ ssh <username>@lxplus.cern.ch
 ```
 
-2. **Clone the packae.**
+2. **Clone the package.**
 ```bash
 $ git clone git@github.com:asogaard/adversarial.git
 $ cd adversarial
@@ -49,7 +49,17 @@ every time you start a clean shell.
 $ source activate.sh
 ```
 
-5. **Convert your ROOT files to a single HDF5 file.** The package assumes the input is in the form of a single, flat HDF5 file (for speed and portability). To perform this conversion, you...
+5. **Convert your ROOT files to a single HDF5 file.** The package assumes the input is in the form of a single, flat HDF5 file (for speed and portability). To perform this conversion, you can use the [converterROOT.py](https://github.com/asogaard/adversarial/blob/master/prepro/converterROOT.py) script. To see how it is used, run the script with the help flag from the base of the package:
+```bash
+$ python -m prepro.converterROOT --help
+```
+This script takes a variable number of signal (`--sig`) and background (`--bkg`) `ROOT` files, each containing lists of events with some number of jets in them.<sup>1</sup> For the `--sig` and `--bkg` flags, you can use wildcards and specify a white space-separated list of multiple paths, e.g.: `--sig PATH1 PATH2/*.root MYDIR/*FILE3.root`. As an example, the conversion can be run as shown:
+```bash
+$ MYBASEPATH=/afs/cern.ch/work/e/ehansen/public/DDT-studies-FourJets/
+$ python -m prepro.converterROOT --sig $MYBASEPATH/zprime/*zprime*.root \
+                                 --bkg $MYBASEPATH/jetjet/*.root \
+                                 --output mytest-susy-fourjet.h5
+```
 
 ## What's in the box?
 
@@ -65,3 +75,6 @@ The `adversarial` package contains the following directories, in approximate ord
 * [adversarial](https://github.com/asogaard/adversarial/tree/master/adversarial): Common definitions.
 * [scripts](https://github.com/asogaard/adversarial/tree/master/scripts): Common bash scripts.
 * [fixes](https://github.com/asogaard/adversarial/tree/master/fixes): Miscellaneous minor patch files.
+
+---
+<sup>1</sup> Notice that currently, all variable length branches in the `ROOT` files are treated the same. This means that if you are requesting only the two leading jets (`--nleading 2`), then only the two first entries in each vector-like container is kept, which may also include e.g. tracks.
